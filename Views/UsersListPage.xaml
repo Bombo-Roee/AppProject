@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:AppProject.Models"
+             xmlns:views="clr-namespace:AppProject.Views"
+             x:Class="AppProject.Views.UsersListPage"
+             x:DataType="views:UsersListPage"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}"
+             Title="Users">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Registered Users"
+               FontSize="24"
+               FontAttributes="Bold" />
+
+        <CollectionView ItemsSource="{Binding Users}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnUserSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:AppUser">
+                    <Border Margin="0,5"
+                            Padding="12"
+                            StrokeShape="RoundRectangle 8"
+                            Stroke="#ccc">
+                        <VerticalStackLayout Spacing="4">
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="{Binding FirstName}" FontAttributes="Bold" FontSize="18" />
+                                <Label Text="{Binding LastName}" FontAttributes="Bold" FontSize="18" />
+                            </HorizontalStackLayout>
+                            <Label Text="{Binding UserEmail}" FontSize="14" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

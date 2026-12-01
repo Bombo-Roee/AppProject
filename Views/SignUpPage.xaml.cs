@@ -10,3 +10,4 @@ public partial class SignUpPage : ContentPage
         BindingContext = new SignUpViewModel();
     }
 }
+

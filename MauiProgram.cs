@@ -17,6 +17,7 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 				fonts.AddFont("MaterialIcons-Regular.ttf", "MaterialIcons");
 				fonts.AddFont("MaterialIcons-Regular.ttf", "MaterialSymbols 1");
+				fonts.AddFont("MaterialIcons-Regular.ttf", "MaterialSymbols1");
 				fonts.AddFont("MaterialIcons-Regular.ttf", "MaterialSymbolsFont");
 			});
 

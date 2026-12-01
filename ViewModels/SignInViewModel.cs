@@ -55,10 +55,21 @@ public class SignInViewModel : ViewModelBase
     private void SignIn()
     {
         SignInMessageVisible = true;
-        if (_db.IsExist(UserName, UserPassword))
+        var user = _db.GetUser(UserName, UserPassword);
+        if (user != null)
         {
             LoginMessage = AppMessages.SignInMessageSuccess;
             SignInMessageColor = Colors.Green;
+
+            if (Application.Current is App app)
+            {
+                app.CurrentUser = user;
+                var shell = new AppShell();
+                if (app.Windows.Count > 0)
+                    app.Windows[0].Page = shell;
+                else
+                    app.MainPage = shell;
+            }
         }
         else
         {
@@ -67,9 +78,13 @@ public class SignInViewModel : ViewModelBase
         }
     }
 
-    private void NavigateToSignUp()
+    private async void NavigateToSignUp()
     {
-        if (Application.Current != null)
+        if (Application.Current?.MainPage is NavigationPage navPage)
+        {
+            await navPage.PushAsync(new SignUpPage());
+        }
+        else if (Application.Current != null)
         {
             Application.Current.MainPage = new SignUpPage();
         }

@@ -63,28 +63,40 @@ public class SignUpViewModel : ViewModelBase
 
     private async void SignUp()
     {
-        _db.Add(new AppUser
+        var newUser = new AppUser
         {
             FirstName = FirstName,
             LastName = LastName,
             UserEmail = UserEmail,
             UserPassword = UserPassword,
-            Mobile = Mobile
-        });
+            Mobile = Mobile,
+            IsAdmin = false
+        };
 
-        await Toast.Make($"SignUp new user", ToastDuration.Short, 14).Show();
+        _db.Add(newUser);
 
-        if (Application.Current != null)
+        await Toast.Make("SignUp new user", ToastDuration.Short, 14).Show();
+
+        if (Application.Current is App app)
         {
-            Application.Current.MainPage = new SignInPage();
+            app.CurrentUser = newUser;
+            var shell = new AppShell();
+            if (app.Windows.Count > 0)
+                app.Windows[0].Page = shell;
+            else
+                app.MainPage = shell;
         }
     }
 
-    private void NavigateToSignIn()
+    private async void NavigateToSignIn()
     {
-        if (Application.Current != null)
+        if (Application.Current?.MainPage is NavigationPage navPage && navPage.Navigation.NavigationStack.Count > 1)
         {
-            Application.Current.MainPage = new SignInPage();
+            await navPage.PopAsync();
+        }
+        else if (Application.Current != null)
+        {
+            Application.Current.MainPage = new NavigationPage(new SignInPage());
         }
     }
     #endregion

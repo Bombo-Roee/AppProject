@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:AppProject.Views"
+             x:Class="AppProject.Views.FirstPage"
+             x:DataType="views:FirstPage"
+             BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}"
+             Title="FirstPage">
+
+    <VerticalStackLayout Padding="30"
+                         Spacing="18"
+                         VerticalOptions="Center"
+                         HorizontalOptions="Center">
+
+        <Label Text="First Page"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label Text="{Binding ReceivedIntParam, StringFormat='Int Param: {0}'}"
+               FontSize="18"
+               HorizontalOptions="Center" />
+
+        <Label Text="{Binding ReceivedStringParam, StringFormat='String Param: {0}'}"
+               FontSize="18"
+               HorizontalOptions="Center" />
+
+        <Button Text="Go Back"
+                Clicked="OnBackClicked"
+                HorizontalOptions="Center" />
+
+    </VerticalStackLayout>
+</ContentPage>

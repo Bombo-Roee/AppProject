@@ -5,22 +5,105 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:AppProject"
     xmlns:views="clr-namespace:AppProject.Views"
-    Shell.FlyoutBehavior="Disabled"
+    xmlns:viewmodels="clr-namespace:AppProject.ViewModels"
+    x:DataType="viewmodels:AppShellViewModel"
+    FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="LightSteelBlue"
     Title="AppProject">
 
-    <ShellContent
-        Title="Sign In"
-        ContentTemplate="{DataTemplate views:SignInPage}"
-        Route="SignInPage" />
+    <Shell.TitleView>
+        <HorizontalStackLayout VerticalOptions="Center" Spacing="5">
+            <Button Margin="5"
+                    BackgroundColor="Wheat"
+                    Command="{Binding LogoutCommand}"
+                    FontSize="22"
+                    FontFamily="MaterialSymbols1"
+                    TextColor="Black"
+                    Text="&#xe9ba;"
+                    ToolTipProperties.Text="Logout"
+                    HorizontalOptions="Start" />
 
-    <ShellContent
-        Title="Sign Up"
-        ContentTemplate="{DataTemplate views:SignUpPage}"
-        Route="SignUpPage" />
+            <!-- IsAdmin Option -->
+            <Button Margin="0,5,5,5"
+                    BackgroundColor="Wheat"
+                    Command="{Binding AdminActionCommand}"
+                    FontSize="22"
+                    FontFamily="MaterialSymbols1"
+                    TextColor="Black"
+                    Text="&#xf02e;"
+                    ToolTipProperties.Text="Admin Users"
+                    HorizontalOptions="Start"
+                    IsVisible="{Binding IsAdmin}" />
+        </HorizontalStackLayout>
+    </Shell.TitleView>
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="20" Spacing="8" BackgroundColor="#3a7bd5">
+            <Image Source="dotnet_bot.png"
+                   HeightRequest="80"
+                   Aspect="AspectFit" />
+            <Label Text="{Binding CurrentUserDisplay}"
+                   TextColor="White"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <Shell.FlyoutFooter>
+        <VerticalStackLayout Padding="15">
+            <Label Text="Created by: Kostya Zab"
+                   FontSize="12"
+                   TextColor="Black"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </Shell.FlyoutFooter>
+
+    <FlyoutItem Title="Home">
+        <FlyoutItem.Icon>
+            <FontImageSource FontFamily="MaterialIcons" Glyph="&#xe88a;" Color="Black" />
+        </FlyoutItem.Icon>
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="דף ראשון">
+        <FlyoutItem.Icon>
+            <FontImageSource FontFamily="MaterialIcons" Glyph="&#xe873;" Color="Black" />
+        </FlyoutItem.Icon>
+        <ShellContent
+            Title="דף ראשון"
+            ContentTemplate="{DataTemplate views:FirstPage}"
+            Route="FirstPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="דף שני">
+        <FlyoutItem.Icon>
+            <FontImageSource FontFamily="MaterialIcons" Glyph="&#xe873;" Color="Black" />
+        </FlyoutItem.Icon>
+        <ShellContent
+            Title="דף שני"
+            ContentTemplate="{DataTemplate views:SecondPage}"
+            Route="SecondPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Users">
+        <FlyoutItem.Icon>
+            <FontImageSource FontFamily="MaterialIcons" Glyph="&#xe7ef;" Color="Black" />
+        </FlyoutItem.Icon>
+        <ShellContent
+            Title="Users"
+            ContentTemplate="{DataTemplate views:UsersListPage}"
+            Route="UsersListPage" />
+    </FlyoutItem>
+
+    <MenuItem Text="Logout"
+              Command="{Binding LogoutCommand}">
+        <MenuItem.IconImageSource>
+            <FontImageSource FontFamily="MaterialIcons" Glyph="&#xe9ba;" Color="Black" />
+        </MenuItem.IconImageSource>
+    </MenuItem>
 
 </Shell>
